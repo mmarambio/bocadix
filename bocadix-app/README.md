@@ -35,15 +35,16 @@ npm start          # para verlo en el celular con Expo Go (escaneando el QR)
 
 ## Publicar en GitHub Pages
 
-1. Subí el proyecto a un repositorio de GitHub, en la rama `main`.
-2. En el repo, andá a **Settings → Pages** y en **Source** elegí **GitHub Actions**.
-3. Cada push a `main` publica el sitio solo. Podés seguir el progreso en la pestaña **Actions**.
+El workflow [`../.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) construye el sitio estático
+desde `bocadix-app` y lo publica cuando hay un push a `main` (o al ejecutarlo manualmente desde **Actions**).
+Para habilitar el despliegue:
 
-El sitio queda en `https://<tu-usuario>.github.io/<nombre-del-repo>/`.
+1. En el repositorio, abrí **Settings → Pages** y elegí **GitHub Actions** como **Build and deployment → Source**.
+2. Subí o mergeá estos cambios a `main`; cada push posterior desplegará el sitio automáticamente.
+3. En **Settings → Pages**, verificá que no haya un dominio personalizado configurado.
 
-Para usar un dominio propio (por ejemplo `bocadix.com.ar`), configuralo en **Settings → Pages → Custom domain**.
-En ese caso, el sitio vive en la raíz del dominio, así que en `.github/workflows/deploy.yml`
-cambiá `EXPO_BASE_URL` por un valor vacío (`EXPO_BASE_URL: ""`).
+El sitio queda en `https://mmarambio.github.io/bocadix/`. El workflow configura `EXPO_BASE_URL` como
+`/bocadix` para servir correctamente los recursos y rutas bajo la ruta del repositorio. No se requieren cambios de DNS.
 
 ## Pendientes de contenido
 
