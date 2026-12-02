@@ -1,5 +1,4 @@
-// Extiende app.json. En GitHub Pages el sitio vive en /<nombre-del-repo>,
-// así que el workflow de deploy define EXPO_BASE_URL con ese valor.
+// En GitHub Pages el sitio vive en /bocadix, definido por el workflow de deploy.
 module.exports = ({ config }) => ({
   ...config,
   experiments: {
