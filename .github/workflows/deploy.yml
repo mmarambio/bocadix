@@ -38,9 +38,10 @@ jobs:
 
       - name: Build static website
         working-directory: bocadix-app
+        # El sitio se sirve en la raíz de www.bocadix.com.ar (dominio propio),
+        # así que no lleva prefijo de ruta. Solo hace falta EXPO_BASE_URL=/bocadix
+        # si se vuelve a publicar en mmarambio.github.io/bocadix.
         run: npm run build:web
-        env:
-          EXPO_BASE_URL: /bocadix
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
