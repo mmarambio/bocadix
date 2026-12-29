@@ -1,0 +1,23 @@
+# Dependencias y builds
+node_modules/
+dist/
+.expo/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+
+# Secretos: nunca se suben al repo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Sistema y logs
+.DS_Store
+*.log
